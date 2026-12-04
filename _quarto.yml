@@ -5,7 +5,7 @@ project:
 engine: markdown
 
 website:
-  site-url: https://robustpcra.com/
+  site-url: https://robustpcra.org/
   title: "RPCRA"
   description: >
     Robust Portfolio Construction and Risk Analysis —

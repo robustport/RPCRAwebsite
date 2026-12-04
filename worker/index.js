@@ -1,10 +1,10 @@
 // Serves the static site and 301-redirects alias hostnames, and plain HTTP on
-// the canonical host, to https://robustpcra.com.
-const CANONICAL_HOST = "robustpcra.com";
+// the canonical host, to https://robustpcra.org.
+const CANONICAL_HOST = "robustpcra.org";
 const ALIAS_HOSTS = new Set([
-  "www.robustpcra.com",
-  "robustpcra.org",
   "www.robustpcra.org",
+  "robustpcra.com",
+  "www.robustpcra.com",
 ]);
 
 export default {

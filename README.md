@@ -2,13 +2,13 @@
 
 Official supplementary website for **Robust Portfolio Construction and Risk Analysis** (RPCRA) — the forthcoming Springer textbook by R. Douglas Martin, Thomas K. Philips, Bernd Scherer, and Kirk Li.
 
-This repository contains the source for the public website: landing page, preface, vignettes, demo code, and online appendices (A–E). The site is built with [Quarto](https://quarto.org) and deployed automatically to Cloudflare (robustpcra.com), with a mirror on GitHub Pages.
+This repository contains the source for the public website: landing page, preface, vignettes, demo code, and online appendices (A–E). The site is built with [Quarto](https://quarto.org) and deployed automatically to Cloudflare (robustpcra.org), with a mirror on GitHub Pages.
 
 ## Quick pointers
 
 | Pointer | Link |
 |---------|------|
-| **Live website** | [robustpcra.com](https://robustpcra.com) |
+| **Live website** | [robustpcra.org](https://robustpcra.org) |
 | **GitHub Pages mirror** | [robustport.github.io/RPCRAwebsite](https://robustport.github.io/RPCRAwebsite/) |
 | **RPCRA R package** | [github.com/robustport/PCRA](https://github.com/robustport/PCRA) |
 
@@ -37,7 +37,7 @@ This repository contains the source for the public website: landing page, prefac
 | **Repository** | [RPCRAwebsite](https://github.com/robustport/RPCRAwebsite) |
 | **Default branch** | `main` |
 | **Build output** | `docs/` (generated automatically; do not edit by hand) |
-| **Deployment** | GitHub Actions → Cloudflare Workers (robustpcra.com) and GitHub Pages |
+| **Deployment** | GitHub Actions → Cloudflare Workers (robustpcra.org) and GitHub Pages |
 
 Every push to `main` triggers a build. GitHub Actions renders all `.qmd` files to HTML and publishes the result. You do not need to build or upload HTML manually.
 
@@ -247,14 +247,14 @@ After a successful run, the site is available at:
 
 **https://robustport.github.io/RPCRAwebsite/**
 
-### Cloudflare (robustpcra.com)
+### Cloudflare (robustpcra.org)
 
 The same workflow also deploys the rendered `docs/` folder to a Cloudflare Worker that serves it as static assets.
 
 | File | Purpose |
 |------|---------|
 | `wrangler.jsonc` | Worker name, assets folder, and the custom domains |
-| `worker/index.js` | 301-redirects `www.robustpcra.com`, `robustpcra.org` and `www.robustpcra.org` to `https://robustpcra.com` |
+| `worker/index.js` | 301-redirects `www.robustpcra.org`, `robustpcra.com` and `www.robustpcra.com` to `https://robustpcra.org` |
 
 The deploy job needs two repository secrets (**Settings → Secrets and variables → Actions**):
 

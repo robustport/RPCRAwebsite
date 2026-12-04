@@ -95,7 +95,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: cloudflare
-      url: https://robustpcra.com
+      url: https://robustpcra.org
     steps:
       - name: Check out repository
         uses: actions/checkout@v5
