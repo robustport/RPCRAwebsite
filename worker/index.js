@@ -1,4 +1,5 @@
-// Serves the static site and 301-redirects alias hostnames to the canonical one.
+// Serves the static site and 301-redirects alias hostnames, and plain HTTP on
+// the canonical host, to https://robustpcra.com.
 const CANONICAL_HOST = "robustpcra.com";
 const ALIAS_HOSTS = new Set([
   "www.robustpcra.com",
@@ -9,7 +10,8 @@ const ALIAS_HOSTS = new Set([
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (ALIAS_HOSTS.has(url.hostname)) {
+    const insecureCanonical = url.hostname === CANONICAL_HOST && url.protocol === "http:";
+    if (ALIAS_HOSTS.has(url.hostname) || insecureCanonical) {
       url.protocol = "https:";
       url.hostname = CANONICAL_HOST;
       return Response.redirect(url.toString(), 301);

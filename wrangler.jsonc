@@ -2,6 +2,8 @@
 // Deploy: `quarto render && npx wrangler deploy` (CI does this on push).
 {
   "name": "rpcra-website",
+  // Tkpmep@gmail.com's Account, which owns the robustpcra.com and robustpcra.org zones.
+  "account_id": "6c9c1a8742d69100aacb790f49a74d34",
   "main": "worker/index.js",
   "compatibility_date": "2026-11-01",
   "assets": {
