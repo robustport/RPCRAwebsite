@@ -40,6 +40,8 @@ jobs:
 
       - name: Set up Quarto
         uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: 1.10.18
 
       - name: Render Quarto site
         uses: quarto-dev/quarto-actions/render@v2
@@ -47,6 +49,12 @@ jobs:
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
+          path: docs/
+
+      - name: Upload site for Cloudflare
+        uses: actions/upload-artifact@v4
+        with:
+          name: site
           path: docs/
 
       - name: Publish built site to main for legacy Pages
@@ -81,3 +89,31 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+
+  deploy-cloudflare:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: cloudflare
+      url: https://robustpcra.com
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5
+
+      # The checkout includes the previously committed docs/; replace it with this build.
+      - name: Remove committed build
+        run: rm -rf docs
+
+      - name: Download rendered site
+        uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: docs/
+
+      - name: Deploy to Cloudflare Workers
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: "4.171.0"
+          command: deploy

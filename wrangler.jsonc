@@ -1,0 +1,25 @@
+// Cloudflare Worker that serves the rendered Quarto site (docs/) as static assets.
+// Deploy: `quarto render && npx wrangler deploy` (CI does this on push).
+{
+  "name": "rpcra-website",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./docs",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    // Run the Worker on every request so alias domains can be redirected.
+    "run_worker_first": true
+  },
+  // Custom domains on zones in this Cloudflare account. Wrangler creates the
+  // DNS records and certificates automatically on deploy.
+  "routes": [
+    { "pattern": "robustpcra.com", "custom_domain": true },
+    { "pattern": "www.robustpcra.com", "custom_domain": true },
+    { "pattern": "robustpcra.org", "custom_domain": true },
+    { "pattern": "www.robustpcra.org", "custom_domain": true }
+  ],
+  // Keep the *.workers.dev URL for previewing deploys.
+  "workers_dev": true
+}
