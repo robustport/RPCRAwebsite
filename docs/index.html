@@ -44,7 +44,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-00826b6463e39fc4147fb2b97698a504.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-6bea27fc151c5a1078a829d437ccca2b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-1ce860ddb00e237f609bbdc86721bed7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -251,30 +251,60 @@ document.addEventListener("DOMContentLoaded", function () {
 .hero-eyebrow {
   display: none;
 }
-.hero-date {
-  width: 100%;
-  margin-left: auto;
-  margin-right: auto;
-  text-align: center;
-}
 </style>
 
-<div class="hero-outer">
-  <div class="hero-inner">
+<div class="hero-outer hero-feature">
+  <div class="hero-inner hero-split">
 
-    <div class="hero-eyebrow">Book Overview &amp; Supplementary Materials</div>
+    <div class="hero-head">
+      <div class="hero-eyebrow">Book Overview &amp; Supplementary Materials</div>
 
-    <h1 class="hero-title"><em>Robust</em> Portfolio Construction<br>and Risk Analysis</h1>
+      <h1 class="hero-title"><em>Robust</em> Portfolio Construction<br>and Risk Analysis</h1>
 
-    <p class="hero-subtitle">Taming Outliers and Reducing Estimation Error</p>
+      <p class="hero-subtitle">Taming Outliers and Reducing Estimation Error</p>
 
-    <p class="hero-date">To be published by Springer in 2026</p>
+      <p class="hero-date">To be published by Springer in 2026</p>
 
-    <div class="hero-authors">
-      <span class="author-name">R. Douglas Martin</span>  · 
-      <span class="author-name">Thomas K. Philips</span>  · 
-      <span class="author-name">Bernd Scherer</span>  · 
-      <span class="author-name">Kirk Li</span>
+      <div class="hero-authors">
+        <span class="author-name">R. Douglas Martin</span>  · 
+        <span class="author-name">Thomas K. Philips</span>  · 
+        <span class="author-name">Bernd Scherer</span>  · 
+        <span class="author-name">Kirk Li</span>
+      </div>
+    </div>
+
+    <div class="hero-rest">
+      <p class="hero-lede">
+        Least squares lets a few extreme weeks set the line. A robust fit follows
+        the bulk of the data and flags those weeks as outliers. Explore four
+        stocks from Chapter 6.
+      </p>
+      <div class="hero-pointers">
+        <a class="hero-pointer" href="preface.html">Read the Preface</a>
+        <a class="hero-pointer" href="chapter-summaries.html#time-series-models">Chapter 6 Summary</a>
+        <a class="hero-pointer" href="demo-code.html">Demo Code</a>
+      </div>
+    </div>
+
+    <div class="hero-figure">
+<figure class="robust-figure figure">
+  <div class="rf-frame">
+    <svg class="rf-plot" viewbox="0 0 560 440" role="img">
+      <title>Least squares versus robust mOpt regression of a stock's returns on market returns</title>
+      <desc>A scatter plot of weekly stock returns against market returns with a few outliers. The least-squares line is pulled by the outliers; the robust mOpt line follows the bulk of the data, and points outside the dotted strip around it are rejected as outliers.</desc>
+    </svg>
+  </div>
+  <figcaption>
+    <span class="mode-tabs" role="group" aria-label="Figure mode">
+      <button class="mode-btn" type="button" data-mode="dynamic" aria-pressed="true">Dynamic</button>
+      <button class="mode-btn" type="button" data-mode="select" aria-pressed="false">Select Ticker</button>
+    </span>
+    <span class="panel-tabs" role="group" aria-label="Choose a stock"></span>
+    <span class="fig-note">From R. D. Martin and D. Z. Xia, <a href="https://link.springer.com/article/10.1057/s41260-022-00258-0">“Efficient bias robust regression for time series factor models”</a>, <i>Journal of Asset Management</i> 23 (2022), <a href="https://link.springer.com/content/pdf/10.1057/s41260-022-00258-0.pdf">Open Access</a>. Reproduce any panel with <code>PCRA::plotLSandRobustSFM(retOFG, makePct = TRUE)</code>.</span>
+  </figcaption>
+</figure>
+<script src="assets/robust-figure/figdata.js"></script>
+<script src="assets/robust-figure/robust-figure.js"></script>
     </div>
 
   </div>
@@ -291,7 +321,7 @@ document.addEventListener("DOMContentLoaded", function () {
 <section id="preface" class="level1" data-number="2">
 <h1 data-number="2"><span class="header-section-number">2</span> Preface</h1>
 <p>The <a href="./preface.html">Preface</a> provides an overview of the book’s sixteen chapters, five appendices, and supporting chapter summaries, vignettes, R packages, and reproducibility code; describes its reproducibility theme as well as its supporting R packages, motivates the use of robust estimators, introduces its special focus topics in Chapters 10–16, and includes disclaimers and conditions for the <em>non-commercial</em> use of CRSP, SPGMI, ICE, Tradeweb, S&amp;P and CBOE datasets.</p>
-<a href="chapter-summaries.html" class="card-link" style="display:inline-flex;margin-top:0.5rem;">View Preface</a>
+<a href="preface.html" class="card-link" style="display:inline-flex;margin-top:0.5rem;">View Preface</a>
 <div class="section-rule"><span>Chapter Summaries</span></div>
 </section>
 <section id="chapter-summaries" class="level1" data-number="3">
@@ -452,7 +482,7 @@ Martin, R. D., Philips, T. K., Scherer, B., and Li, K. (2026).
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/robustport\.github\.io\/RPCRAwebsite\/docs\/");
+        var filterRegex = new RegExp("https:\/\/robustpcra\.org\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }

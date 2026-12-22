@@ -44,7 +44,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-00826b6463e39fc4147fb2b97698a504.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-6bea27fc151c5a1078a829d437ccca2b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-1ce860ddb00e237f609bbdc86721bed7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -425,6 +425,41 @@ window.Quarto = {
 <section id="time-series-models" class="level1" data-number="6">
 <h1 data-number="6"><span class="header-section-number">6</span> Time Series Models</h1>
 <p>This chapter is mainly devoted to introducing and establishing the usefulness of a “best of breed” robust regression method for fitting financial time series factor models as an important complement to least squares (LS) model fitting. We begin by introducing some basic types of time series factor models, and discussing the lack of robustness of least squares (LS) factor model fitting. Then we introduce maximum-likelihood type regression estimators, commonly referred to as M-estimators, and discuss in detail an important optimal robust regression M-estimator called the <code>mOpt</code> estimator. The mOpt estimator has the two key properties that it minimizes coefficient estimator bias due to outliers, and performs almost as well as the least squares estimator for normally distributed data. The comparative performance of the mOpt estimator relative to LS is evaluated for estimating CAPM betas using weekly returns, first for a few individual stocks and then for the cross-section of thousands of liquid stocks in the CRSP database from 1963 through 2018. These results show that the <code>mOpt</code> estimator is effective in avoiding the adverse influence of outliers on LS estimates, and provides a good fit to the bulk of the outlier free data. Then we evaluate the comparative performance of the mOpt versus LS estimator for a variety of single factor model extensions, including better robust estimates of up and down market betas, and for market timing betas.</p>
+<div class="robust-feature">
+  <div class="rf-text">
+    <div class="card-label">Interactive figure · Chapter 6</div>
+    <div class="rf-title">A few outliers can move the least-squares line</div>
+    <p>
+      Each panel plots one stock's weekly excess returns against the market's
+      over two years. The dashed red line is the least-squares (LS) fit and the
+      solid navy line is the robust mOpt fit. Points outside the dotted strip
+      get zero weight in the robust fit and are drawn as rings.
+    </p>
+    <p>
+      For OFG, nine outliers pull the LS beta up to 4.14, more than double
+      the robust beta of 1.88. For WTS, the outliers pull the LS beta down,
+      from 1.53 to 0.93.
+    </p>
+  </div>
+<figure class="robust-figure figure">
+  <div class="rf-frame">
+    <svg class="rf-plot" viewbox="0 0 560 440" role="img">
+      <title>Least squares versus robust mOpt regression of a stock's returns on market returns</title>
+      <desc>A scatter plot of weekly stock returns against market returns with a few outliers. The least-squares line is pulled by the outliers; the robust mOpt line follows the bulk of the data, and points outside the dotted strip around it are rejected as outliers.</desc>
+    </svg>
+  </div>
+  <figcaption>
+    <span class="mode-tabs" role="group" aria-label="Figure mode">
+      <button class="mode-btn" type="button" data-mode="dynamic" aria-pressed="true">Dynamic</button>
+      <button class="mode-btn" type="button" data-mode="select" aria-pressed="false">Select Ticker</button>
+    </span>
+    <span class="panel-tabs" role="group" aria-label="Choose a stock"></span>
+    <span class="fig-note">From R. D. Martin and D. Z. Xia, <a href="https://link.springer.com/article/10.1057/s41260-022-00258-0">“Efficient bias robust regression for time series factor models”</a>, <i>Journal of Asset Management</i> 23 (2022), <a href="https://link.springer.com/content/pdf/10.1057/s41260-022-00258-0.pdf">Open Access</a>. Reproduce any panel with <code>PCRA::plotLSandRobustSFM(retOFG, makePct = TRUE)</code>.</span>
+  </figcaption>
+</figure>
+<script src="assets/robust-figure/figdata.js"></script>
+<script src="assets/robust-figure/robust-figure.js"></script>
+</div>
 <p>An important central section of the chapter discusses robust mOpt versus non-robust LS multi-factor model fits of Fama-French three-factor (FF3) and Fama-French-Carhart four-factor (FFC4) models to stock returns. This section first compare the FF3 and FFC4 model LS and robust mOpt fits based on standard interpretation of the corresponding coefficient t-statistics, and classic and robust adjusted R-squared values, which reveals a striking difference between significant FFC4 model robust and LS coefficients. A second comparison of the mOpt and LS coefficients is assessed with a significance test for biased differences in coefficient estimate. Finally, the efficacy of a a robust final predication error (RFPE) model subset selection method is demonstrated in finding a best subset of the FFC4 model, in comparison with a standard non-robust Akaike Information Criterion (AIC) method. These results encourage the standard use of such robust model selection methods for multi-factor time series model.</p>
 <p>In addition to the above time series factor models core material, we discuss robust EWMA and robust GARCH model fitting methods that are not much influenced by outliers. Finally we demonstrate the substantial adverse impact of small serial correlation on standard errors and confidence interval error rates for the sample mean estimator.</p>
 </section>
@@ -573,7 +608,7 @@ window.Quarto = {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/robustport\.github\.io\/RPCRAwebsite\/docs\/");
+        var filterRegex = new RegExp("https:\/\/robustpcra\.org\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
