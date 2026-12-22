@@ -22,10 +22,11 @@ This repository contains the source for the public website: landing page, prefac
 4. [How the Site Is Built](#how-the-site-is-built)
 5. [Editing Content](#editing-content)
 6. [Adding a New Page](#adding-a-new-page)
-7. [Local Preview (Optional)](#local-preview-optional)
-8. [Deployment to GitHub Pages](#deployment-to-github-pages)
-9. [What Not to Commit](#what-not-to-commit)
-10. [Support](#support)
+7. [Interactive Robust Figure](#interactive-robust-figure)
+8. [Local Preview (Optional)](#local-preview-optional)
+9. [Deployment to GitHub Pages](#deployment-to-github-pages)
+10. [What Not to Commit](#what-not-to-commit)
+11. [Support](#support)
 
 ---
 
@@ -109,9 +110,12 @@ RPCRAwebsite/
 ├── _quarto.yml            Site configuration (navbar, footer, build settings)
 ├── styles.css             Global stylesheet (applies to every page)
 ├── _fonts.html            Web font imports
+├── _robust-figure.qmd     Interactive LS vs robust figure (included on two pages)
 │
 ├── pdfs/                  PDFs served and embedded on pages
 ├── demos/                 R demo scripts for download
+├── assets/robust-figure/  Figure data (figdata.js) and drawing code
+├── scripts/sfm-fits.R     Regenerates the figure data from the PCRA package
 │
 └── .github/workflows/
     └── publish.yml        Automated build and deploy workflow
@@ -221,6 +225,36 @@ For a PDF page, copy the structure from `appendix-a.qmd` (download callout + emb
 
 ---
 
+## Interactive Robust Figure
+
+The home page ("About this Book") and the Chapter 6 summary show an interactive
+scatter plot of weekly stock returns against market returns for the four
+Chapter 6 stocks (MER, WTS, OFG, DD). It compares the least-squares fit with
+the robust mOpt fit and rings the points the robust fit rejects. It is the same
+figure as on R. Douglas Martin's website, restyled in this site's colors.
+
+| File | Role |
+|------|------|
+| `_robust-figure.qmd` | Card markup and text. Add it to any page with `{{< include _robust-figure.qmd >}}` |
+| `assets/robust-figure/robust-figure.js` | Draws the plot and runs the Dynamic / Select Ticker controls |
+| `assets/robust-figure/figdata.js` | Returns, fitted lines and outlier indices (generated, do not edit) |
+| `scripts/sfm-fits.R` | Regenerates `figdata.js` |
+| `styles.css`, section 17c | Figure styles |
+
+To regenerate the data (needs the `PCRA`, `RobStatTM`, `jsonlite` and `zoo` R packages):
+
+```bash
+Rscript scripts/sfm-fits.R
+```
+
+The fits match `PCRA::plotLSandRobustSFM` (`lmrobdetMM`, mOpt, 95% efficiency).
+One deliberate difference: the dotted outlier strip is drawn at
+±`upper` × `scale.S` (upper = 3.0037), where the robust weights become exactly
+zero, so every ringed point lies outside it. `plotLSandRobustSFM` draws
+±3 × `scale`, which can leave a rejected point inside the strip (one DD week does).
+
+---
+
 ## Local Preview (Optional)
 
 Requires [Quarto](https://quarto.org/docs/get-started/) installed, or RStudio with bundled Quarto.
@@ -232,6 +266,15 @@ quarto preview
 ```
 
 This opens a local preview in your browser. Changes to `.qmd` files refresh automatically.
+
+Two things to know when rendering locally:
+
+- **Use Quarto 1.10.18**, the version CI pins. Older versions (for example the
+  1.8 bundled with RStudio) show the navbar title twice.
+- **A local render deletes the root `index.html`**, the redirect stub that the
+  legacy GitHub Pages URL needs. CI recreates it, but restore it before
+  committing: `git checkout -- index.html`. Rendering to a scratch folder
+  (`quarto render --output-dir <folder>`) keeps the tracked `docs/` untouched.
 
 ---
 

@@ -53,6 +53,8 @@ The text integrates classical mean-variance portfolio theory — the estimation 
 
 These techiques are applied to active equity and fixed income portfolios, as well as to the construction of specialized portfolios that are of great practical importance: miminimum downside risk portfolios, portfolios designed to meet spending objectives, and portfolios with options. Throughout, the authors emphasize the computational aspects of portfolio management and make available the companion open-source PCRA package to reproduce many of the exhibits in the book as well as for *non-commercial* use by readers.
 
+{{< include _robust-figure.qmd >}}
+
 ```{=html}
 <div class="section-rule"><span>Preface</span></div>
 ```
@@ -62,7 +64,7 @@ These techiques are applied to active equity and fixed income portfolios, as wel
 The [Preface](preface.qmd) provides an overview of the book's sixteen chapters, five appendices, and supporting chapter summaries, vignettes, R packages, and reproducibility code; describes its reproducibility theme as well as its supporting R packages, motivates the use of robust estimators, introduces its special focus topics in Chapters 10–16, and includes disclaimers and conditions for the *non-commercial* use of CRSP, SPGMI, ICE, Tradeweb, S&P and CBOE datasets.
 
 ```{=html}
-<a href="chapter-summaries.html" class="card-link" style="display:inline-flex;margin-top:0.5rem;">View Preface</a>
+<a href="preface.html" class="card-link" style="display:inline-flex;margin-top:0.5rem;">View Preface</a>
 ```
 
 ```{=html}
