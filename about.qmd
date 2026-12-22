@@ -65,11 +65,11 @@ This site hosts the five technical appendices to RPCRA:
 
 | Appendix | Title | PDF |
 |---|---|---|
-| A | Mathematical Tools for RPCRA | [Download](Appendix%20A%20Math%20for%20PCRA.pdf){target="_blank"} |
-| B | Probability & Statistics for RPCRA | [Download](Appendix%20B%20ProbStat%20for%20PCRA.pdf){target="_blank"} |
-| C | Utility Theory | [Download](Appendix%20C%20Utility%20Theory.pdf){target="_blank"} |
-| D | Portfolio Theory | [Download](Appendix%20D%20Portfolio%20Theory.pdf){target="_blank"} |
-| E | Machine Learning | [Download](Appendix%20E%20Machine%20Learning.pdf){target="_blank"} |
+| A | Mathematical Tools for RPCRA | [Download](pdfs/appendix-a.pdf){target="_blank"} |
+| B | Probability & Statistics for RPCRA | [Download](pdfs/appendix-b.pdf){target="_blank"} |
+| C | Utility Theory | [Download](pdfs/appendix-c.pdf){target="_blank"} |
+| D | Portfolio Theory | [Download](pdfs/appendix-d.pdf){target="_blank"} |
+| E | Machine Learning | [Download](pdfs/appendix-e.pdf){target="_blank"} |
 
 ---
 
