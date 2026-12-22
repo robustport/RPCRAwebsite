@@ -110,7 +110,8 @@ RPCRAwebsite/
 ├── _quarto.yml            Site configuration (navbar, footer, build settings)
 ├── styles.css             Global stylesheet (applies to every page)
 ├── _fonts.html            Web font imports
-├── _robust-figure.qmd     Interactive LS vs robust figure (included on two pages)
+├── _robust-figure.qmd     Interactive LS vs robust figure (home hero + Chapter 6)
+├── _robust-feature.qmd    Explanatory card around the figure (Chapter 6 summary)
 │
 ├── pdfs/                  PDFs served and embedded on pages
 ├── demos/                 R demo scripts for download
@@ -227,19 +228,21 @@ For a PDF page, copy the structure from `appendix-a.qmd` (download callout + emb
 
 ## Interactive Robust Figure
 
-The home page ("About this Book") and the Chapter 6 summary show an interactive
-scatter plot of weekly stock returns against market returns for the four
+The home page hero (right column, beside the book title) and the Chapter 6
+summary show an interactive scatter plot of weekly stock returns against market returns for the four
 Chapter 6 stocks (MER, WTS, OFG, DD). It compares the least-squares fit with
 the robust mOpt fit and rings the points the robust fit rejects. It is the same
 figure as on R. Douglas Martin's website, restyled in this site's colors.
 
 | File | Role |
 |------|------|
-| `_robust-figure.qmd` | Card markup and text. Add it to any page with `{{< include _robust-figure.qmd >}}` |
+| `_robust-figure.qmd` | The figure and its controls. Add it to any page with `{{< include _robust-figure.qmd >}}` |
+| `_robust-feature.qmd` | White card with explanatory text around the figure, used in the Chapter 6 summary |
+| `index.qmd` (hero block) | Split hero: title, authors and links left, figure right; stacks below 960px |
 | `assets/robust-figure/robust-figure.js` | Draws the plot and runs the Dynamic / Select Ticker controls |
 | `assets/robust-figure/figdata.js` | Returns, fitted lines and outlier indices (generated, do not edit) |
 | `scripts/sfm-fits.R` | Regenerates `figdata.js` |
-| `styles.css`, section 17c | Figure styles |
+| `styles.css`, sections 3 and 17c | Split hero layout; figure styles (light card and dark-hero variants) |
 
 To regenerate the data (needs the `PCRA`, `RobStatTM`, `jsonlite` and `zoo` R packages):
 

@@ -1,43 +1,20 @@
 ```{=html}
-<div class="robust-feature">
-  <div class="rf-text">
-    <div class="card-label">Interactive figure &middot; Chapter 6</div>
-    <div class="rf-title">A few outliers can move the least-squares line</div>
-    <p>
-      Each panel plots one stock's weekly excess returns against the market's
-      over two years. The dashed red line is the least-squares (LS) fit and the
-      solid navy line is the robust mOpt fit. Points outside the dotted strip
-      get zero weight in the robust fit and are drawn as rings.
-    </p>
-    <p>
-      For OFG, nine outliers pull the LS beta up to 4.14, more than double
-      the robust beta of 1.88. For WTS, the outliers pull the LS beta down,
-      from 1.53 to 0.93.
-    </p>
-    <p class="rf-repro">
-      Reproduce any panel in R with
-      <code>PCRA::plotLSandRobustSFM(retOFG, makePct = TRUE)</code>.
-    </p>
-    <a href="chapter-summaries.html#time-series-models" class="card-link rf-chapter-link">Read the Chapter 6 summary</a>
+<figure class="robust-figure">
+  <div class="rf-frame">
+    <svg class="rf-plot" viewBox="0 0 560 440" role="img">
+      <title>Least squares versus robust mOpt regression of a stock's returns on market returns</title>
+      <desc>A scatter plot of weekly stock returns against market returns with a few outliers. The least-squares line is pulled by the outliers; the robust mOpt line follows the bulk of the data, and points outside the dotted strip around it are rejected as outliers.</desc>
+    </svg>
   </div>
-
-  <figure class="robust-figure">
-    <div class="rf-frame">
-      <svg class="rf-plot" viewBox="0 0 560 440" role="img">
-        <title>Least squares versus robust mOpt regression of a stock's returns on market returns</title>
-        <desc>A scatter plot of weekly stock returns against market returns with a few outliers. The least-squares line is pulled by the outliers; the robust mOpt line follows the bulk of the data, and points outside the dotted strip around it are rejected as outliers.</desc>
-      </svg>
-    </div>
-    <figcaption>
-      <span class="mode-tabs" role="group" aria-label="Figure mode">
-        <button class="mode-btn" type="button" data-mode="dynamic" aria-pressed="true">Dynamic</button>
-        <button class="mode-btn" type="button" data-mode="select" aria-pressed="false">Select Ticker</button>
-      </span>
-      <span class="panel-tabs" role="group" aria-label="Choose a stock"></span>
-      <span class="fig-note">From R. D. Martin and D. Z. Xia, <a href="https://link.springer.com/article/10.1057/s41260-022-00258-0">&ldquo;Efficient bias robust regression for time series factor models&rdquo;</a>, <i>Journal of Asset Management</i> 23 (2022), <a href="https://link.springer.com/content/pdf/10.1057/s41260-022-00258-0.pdf">Open Access</a>. Data: <code>PCRA</code> package.</span>
-    </figcaption>
-  </figure>
-</div>
+  <figcaption>
+    <span class="mode-tabs" role="group" aria-label="Figure mode">
+      <button class="mode-btn" type="button" data-mode="dynamic" aria-pressed="true">Dynamic</button>
+      <button class="mode-btn" type="button" data-mode="select" aria-pressed="false">Select Ticker</button>
+    </span>
+    <span class="panel-tabs" role="group" aria-label="Choose a stock"></span>
+    <span class="fig-note">From R. D. Martin and D. Z. Xia, <a href="https://link.springer.com/article/10.1057/s41260-022-00258-0">&ldquo;Efficient bias robust regression for time series factor models&rdquo;</a>, <i>Journal of Asset Management</i> 23 (2022), <a href="https://link.springer.com/content/pdf/10.1057/s41260-022-00258-0.pdf">Open Access</a>. Reproduce any panel with <code>PCRA::plotLSandRobustSFM(retOFG, makePct = TRUE)</code>.</span>
+  </figcaption>
+</figure>
 <script src="assets/robust-figure/figdata.js"></script>
 <script src="assets/robust-figure/robust-figure.js"></script>
 ```

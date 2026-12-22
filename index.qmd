@@ -13,30 +13,47 @@ toc-title: ""
 .hero-eyebrow {
   display: none;
 }
-.hero-date {
-  width: 100%;
-  margin-left: auto;
-  margin-right: auto;
-  text-align: center;
-}
 </style>
 
-<div class="hero-outer">
-  <div class="hero-inner">
+<div class="hero-outer hero-feature">
+  <div class="hero-inner hero-split">
 
-    <div class="hero-eyebrow">Book Overview &amp; Supplementary Materials</div>
+    <div class="hero-head">
+      <div class="hero-eyebrow">Book Overview &amp; Supplementary Materials</div>
 
-    <h1 class="hero-title"><em>Robust</em> Portfolio Construction<br>and Risk Analysis</h1>
+      <h1 class="hero-title"><em>Robust</em> Portfolio Construction<br>and Risk Analysis</h1>
 
-    <p class="hero-subtitle">Taming Outliers and Reducing Estimation Error</p>
+      <p class="hero-subtitle">Taming Outliers and Reducing Estimation Error</p>
 
-    <p class="hero-date">To be published by Springer in 2026</p>
+      <p class="hero-date">To be published by Springer in 2026</p>
 
-    <div class="hero-authors">
-      <span class="author-name">R. Douglas Martin</span> &ensp;&middot;&ensp;
-      <span class="author-name">Thomas K. Philips</span> &ensp;&middot;&ensp;
-      <span class="author-name">Bernd Scherer</span> &ensp;&middot;&ensp;
-      <span class="author-name">Kirk Li</span>
+      <div class="hero-authors">
+        <span class="author-name">R. Douglas Martin</span> &ensp;&middot;&ensp;
+        <span class="author-name">Thomas K. Philips</span> &ensp;&middot;&ensp;
+        <span class="author-name">Bernd Scherer</span> &ensp;&middot;&ensp;
+        <span class="author-name">Kirk Li</span>
+      </div>
+    </div>
+
+    <div class="hero-rest">
+      <p class="hero-lede">
+        Least squares lets a few extreme weeks set the line. A robust fit follows
+        the bulk of the data and flags those weeks as outliers. Explore four
+        stocks from Chapter 6.
+      </p>
+      <div class="hero-pointers">
+        <a class="hero-pointer" href="preface.html">Read the Preface</a>
+        <a class="hero-pointer" href="chapter-summaries.html#time-series-models">Chapter 6 Summary</a>
+        <a class="hero-pointer" href="demo-code.html">Demo Code</a>
+      </div>
+    </div>
+
+    <div class="hero-figure">
+```
+
+{{< include _robust-figure.qmd >}}
+
+```{=html}
     </div>
 
   </div>
@@ -52,8 +69,6 @@ toc-title: ""
 The text integrates classical mean-variance portfolio theory — the estimation of expected returns and modeling risk, cross-section and time-series factor models, the construction of optimal portfolios and the measurement of their performance — with modern statistical methodology including robust estimators that are not much influenced by outliers, influence function-based analyses of risk and performance estimators, and statistical process control-based monitoring of portfolio performance.
 
 These techiques are applied to active equity and fixed income portfolios, as well as to the construction of specialized portfolios that are of great practical importance: miminimum downside risk portfolios, portfolios designed to meet spending objectives, and portfolios with options. Throughout, the authors emphasize the computational aspects of portfolio management and make available the companion open-source PCRA package to reproduce many of the exhibits in the book as well as for *non-commercial* use by readers.
-
-{{< include _robust-figure.qmd >}}
 
 ```{=html}
 <div class="section-rule"><span>Preface</span></div>
