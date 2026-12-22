@@ -307,7 +307,18 @@ The deploy job needs two repository secrets (**Settings → Secrets and variable
 - `CLOUDFLARE_ACCOUNT_ID` — shown on the Cloudflare dashboard (Workers & Pages → right sidebar)
 - `CLOUDFLARE_API_TOKEN` — created from the **Edit Cloudflare Workers** token template, with zone access to `robustpcra.com` and `robustpcra.org`
 
-To deploy by hand: `quarto render && npx wrangler deploy`.
+To deploy by hand (until the secrets above are set, this is the only way robustpcra.org updates):
+
+```bash
+git pull                     # include CI's "Publish built site" commit, so docs/ is the CI build
+npx wrangler login           # an account with access to Tkpmep@gmail.com's Cloudflare account
+npx wrangler deploy --dry-run
+npx wrangler deploy
+```
+
+Deploying the committed `docs/` keeps robustpcra.org identical to the GitHub Pages
+mirror. `npx wrangler deployments list` shows past versions, and
+`npx wrangler rollback <version-id>` restores one.
 
 ### Troubleshooting
 
@@ -316,6 +327,8 @@ To deploy by hand: `quarto render && npx wrangler deploy`.
 | Workflow failed | Open **Actions**, click the failed run, read the build log |
 | Site not updating | Confirm the push was to `main` and the workflow completed |
 | Pages disabled | Re-enable under **Settings → Pages → Source: GitHub Actions** |
+| `deploy-cloudflare` fails: "set a CLOUDFLARE_API_TOKEN" | The two Cloudflare secrets are missing; a repo admin must add them. Deploy by hand meanwhile |
+| `deploy` fails: "in progress deployment" | Pages is still in legacy mode (branch `main`, folder `/`), so each push also starts a legacy build. The mirror is still updated by the legacy build of CI's "Publish built site" commit |
 
 ---
 
