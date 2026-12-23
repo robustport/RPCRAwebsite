@@ -41,11 +41,6 @@ toc-title: ""
         the slope of the line. A robust fit downweights and flags outliers,
         allowing the regression line to follow the bulk of the data.
       </p>
-      <div class="hero-pointers">
-        <a class="hero-pointer" href="preface.html">Read the Preface</a>
-        <a class="hero-pointer" href="chapter-summaries.html#time-series-models">Chapter 6 Summary</a>
-        <a class="hero-pointer" href="demo-code.html">Demo Code</a>
-      </div>
     </div>
 
     <div class="hero-figure">
