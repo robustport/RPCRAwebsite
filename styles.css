@@ -349,6 +349,9 @@ table {
   color: #e8d5a3;
 }
 
+// Keeps "Robust Portfolio Construction" on one line; "and Risk Analysis" follows.
+.hero-title-line { white-space: nowrap; }
+
 .hero-date {
   font-family: "Inter", sans-serif;
   font-size: 0.88rem;
@@ -373,10 +376,9 @@ table {
   color: rgba(250, 250, 248, 0.88);
   margin-bottom: 1.6rem;
   line-height: 1.7;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.35rem 0.75rem;
+
+  // Two authors per line.
+  .author-line { white-space: nowrap; }
 
   .author-name {
     font-weight: 600;
@@ -466,7 +468,7 @@ table {
 .hero-inner.hero-split {
   max-width: 1280px;
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
   grid-template-rows: 1fr 1fr;
   grid-template-areas:
     "head figure"
@@ -478,7 +480,8 @@ table {
   .hero-rest { grid-area: rest; align-self: start; }
   .hero-figure { grid-area: figure; align-self: center; min-width: 0; }
 
-  .hero-title { font-size: clamp(2rem, 3.6vw, 3.2rem); }
+  // Sized so "Robust Portfolio Construction" (about 15.5em) fits the left column.
+  .hero-title { font-size: clamp(1.8rem, 3vw, 2.7rem); }
   .hero-date { margin-bottom: 1.1rem; }
   .hero-authors { justify-content: flex-start; margin-bottom: 0; }
   .hero-pointers { justify-content: flex-start; flex-wrap: wrap; margin-top: 1.4rem; }
@@ -505,6 +508,7 @@ table {
     text-align: center;
 
     .hero-head, .hero-rest, .hero-figure { align-self: auto; }
+    .hero-title { font-size: min(2.6rem, 5.6vw); }
     .hero-authors, .hero-pointers { justify-content: center; }
     .hero-lede { margin: 0 auto; padding-top: 0; border-top: none; }
   }

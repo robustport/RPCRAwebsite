@@ -21,17 +21,15 @@ toc-title: ""
     <div class="hero-head">
       <div class="hero-eyebrow">Book Overview &amp; Supplementary Materials</div>
 
-      <h1 class="hero-title"><em>Robust</em> Portfolio Construction<br>and Risk Analysis</h1>
+      <h1 class="hero-title"><span class="hero-title-line"><em>Robust</em> Portfolio Construction</span><br>and Risk Analysis</h1>
 
       <p class="hero-subtitle">Taming Outliers and Reducing Estimation Error</p>
 
       <p class="hero-date">To be published by Springer in 2027</p>
 
       <div class="hero-authors">
-        <span class="author-name">R. Douglas Martin</span> &ensp;&middot;&ensp;
-        <span class="author-name">Thomas K. Philips</span> &ensp;&middot;&ensp;
-        <span class="author-name">Bernd Scherer</span> &ensp;&middot;&ensp;
-        <span class="author-name">Kirk Li</span>
+        <div class="author-line"><span class="author-name">R. Douglas Martin</span> &ensp;&middot;&ensp; <span class="author-name">Thomas K. Philips</span></div>
+        <div class="author-line"><span class="author-name">Bernd Scherer</span> &ensp;&middot;&ensp; <span class="author-name">Kirk Li</span></div>
       </div>
     </div>
 
