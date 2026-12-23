@@ -377,8 +377,9 @@ table {
   margin-bottom: 1.6rem;
   line-height: 1.7;
 
-  // Two authors per line.
+  // All four authors on one line; two per line where that would not fit.
   .author-line { white-space: nowrap; }
+  .author-sep { white-space: pre; }
 
   .author-name {
     font-weight: 600;
@@ -511,6 +512,18 @@ table {
     .hero-title { font-size: min(2.6rem, 5.6vw); }
     .hero-authors, .hero-pointers { justify-content: center; }
     .hero-lede { margin: 0 auto; padding-top: 0; border-top: none; }
+  }
+}
+
+// The four author names need about 500px on one line at 0.9rem.
+@media (min-width: 961px) and (max-width: 1080px) {
+  .hero-inner.hero-split .hero-authors { font-size: 0.82rem; }
+}
+
+@media (max-width: 560px) {
+  .hero-authors {
+    .author-line { display: block; }
+    .author-sep { display: none; }
   }
 }
 

@@ -28,8 +28,7 @@ toc-title: ""
       <p class="hero-date">To be published by Springer in 2027</p>
 
       <div class="hero-authors">
-        <div class="author-line"><span class="author-name">R. Douglas Martin</span> &ensp;&middot;&ensp; <span class="author-name">Thomas K. Philips</span></div>
-        <div class="author-line"><span class="author-name">Bernd Scherer</span> &ensp;&middot;&ensp; <span class="author-name">Kirk Li</span></div>
+        <span class="author-line"><span class="author-name">R. Douglas Martin</span> &ensp;&middot;&ensp; <span class="author-name">Thomas K. Philips</span></span><span class="author-sep"> &ensp;&middot;&ensp; </span><span class="author-line"><span class="author-name">Bernd Scherer</span> &ensp;&middot;&ensp; <span class="author-name">Kirk Li</span></span>
       </div>
     </div>
 
