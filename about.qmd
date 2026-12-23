@@ -78,20 +78,20 @@ This site hosts the five technical appendices to RPCRA:
 Citing the Book {#citation}
 
 ```
-Martin, R. D., Philips, T. K., Scherer, B., and Li, K. (2026).
+Martin, R. D., Philips, T. K., Scherer, B., and Li, K. (2027).
 Robust Portfolio Construction and Risk Analysis. Springer. (In press.)
 ```
 
 BibTeX:
 
 ```bibtex
-@book{MartinPhilipsSchererLi2026,
+@book{MartinPhilipsSchererLi2027,
   author    = {Martin, R. Douglas and Philips, Thomas K. and
                Scherer, Bernd and Li, Kirk},
   title     = {Robust Portfolio Construction and Risk Analysis},
   subtitle  = {Taming Outliers and Reducing Estimation Error},
   publisher = {Springer},
-  year      = {2026},
+  year      = {2027},
   note      = {In press}
 }
 ```

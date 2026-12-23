@@ -25,7 +25,7 @@ toc-title: ""
 
       <p class="hero-subtitle">Taming Outliers and Reducing Estimation Error</p>
 
-      <p class="hero-date">To be published by Springer in 2026</p>
+      <p class="hero-date">To be published by Springer in 2027</p>
 
       <div class="hero-authors">
         <span class="author-name">R. Douglas Martin</span> &ensp;&middot;&ensp;
@@ -171,10 +171,10 @@ This site hosts the five technical appendices to RPCRA. Each appendix provides s
 
 ```{=html}
 <div class="cite-block">
-Martin, R. D., Philips, T. K., Scherer, B., and Li, K. (2026).
+Martin, R. D., Philips, T. K., Scherer, B., and Li, K. (2027).
 <em>Robust Portfolio Construction and Risk Analysis</em>. Springer. (In press.)
 <br><br>
-© 2026 Martin, Philips, Scherer &amp; Li. All rights reserved.
+© 2027 Martin, Philips, Scherer &amp; Li. All rights reserved.
 </div>
 ```
 

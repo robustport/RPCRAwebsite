@@ -354,4 +354,4 @@ The `.gitignore` file excludes these automatically.
 
 ---
 
-© 2026 Martin, Philips, Scherer & Li. All rights reserved.
+© 2027 Martin, Philips, Scherer & Li. All rights reserved.
