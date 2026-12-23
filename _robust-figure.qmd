@@ -12,7 +12,7 @@
       <button class="mode-btn" type="button" data-mode="select" aria-pressed="false">Select Ticker</button>
     </span>
     <span class="panel-tabs" role="group" aria-label="Choose a stock"></span>
-    <span class="fig-note">From R. D. Martin and D. Z. Xia, <a href="https://link.springer.com/article/10.1057/s41260-022-00258-0">&ldquo;Efficient bias robust regression for time series factor models&rdquo;</a>, <i>Journal of Asset Management</i> 23 (2022), <a href="https://link.springer.com/content/pdf/10.1057/s41260-022-00258-0.pdf">Open Access</a>. Reproduce any panel with <code>PCRA::plotLSandRobustSFM(retOFG, makePct = TRUE)</code>.</span>
+    <span class="fig-note">From R. D. Martin and D. Z. Xia, <a href="https://link.springer.com/article/10.1057/s41260-022-00258-0">&ldquo;Efficient bias robust regression for time series factor models&rdquo;</a>, <i>Journal of Asset Management</i> 23 (2022), <a href="https://link.springer.com/content/pdf/10.1057/s41260-022-00258-0.pdf">Open Access</a>. Reproduce any panel with <code>PCRA::plotLSandRobustSFM(retXXX, makePct = TRUE)</code>, where XXX = MER, WTS, OFG or DD.</span>
   </figcaption>
 </figure>
 <script src="assets/robust-figure/figdata.js"></script>
