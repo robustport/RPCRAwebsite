@@ -35,7 +35,7 @@ toc-title: ""
     <div class="hero-rest">
       <p class="hero-lede">
         Least squares allows a few extreme observations to dramatically impact
-        the slope of the line. A robust fit identifies and downweights outliers,
+        the slope of the regression line. A robust fit identifies and downweights outliers,
         allowing the regression line to fit the bulk of the data.
       </p>
     </div>
